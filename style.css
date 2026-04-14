@@ -1,0 +1,116 @@
+/* --- ESTILOS GERAIS (REINICIAR) --- */
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f9f9f9; /* Um fundo cinza bem claro para destacar o conteúdo */
+        }
+
+        /* --- CABEÇALHO (HEADER) --- */
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05); /* Sombra suave para o cabeçalho */
+            position: relative;
+            z-index: 100; /* Garante que o cabeçalho fique por cima */
+        }
+
+        /* Logo e Nome da Igreja */
+        .logo-section {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #333;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        /* Você pode adicionar um ícone ou logo real aqui se tiver um arquivo */
+        .logo-placeholder {
+            width: 30px;
+            height: 30px;
+            background-color: #f0f0f0;
+            border-radius: 50%;
+        }
+
+        /* Menu de Navegação Limpo */
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 40px; /* Mais espaço entre os links */
+            margin: 0;
+            padding: 0;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #555;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s, transform 0.3s;
+            display: inline-block;
+        }
+
+        nav ul li a:hover {
+            color: #63b389; /* A cor verde suave ao passar o mouse */
+            transform: translateY(-2px); /* Efeito suave de levitação */
+        }
+
+        /* Seção do Botão da Direita */
+        .actions {
+            display: flex;
+            align-items: center;
+        }
+
+
+        /* --- SEÇÃO DE MÍDIA (GALERIA) --- */
+        .media-gallery {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* 3 colunas iguais */
+            gap: 20px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+
+        /* Itens de Mídia */
+        .media-item {
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .media-item:hover {
+            transform: scale(1.03); /* Efeito de zoom ao passar o mouse */
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Imagens e Vídeos */
+        .media-item img, .media-item video {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Para forçar o vídeo do Natal a manter sua proporção vertical,
+           se necessário, podemos ajustar o layout, mas aqui deixamos fluir
+           nas colunas da galeria. Se preferir ele maior, avise. */
+
+        /* --- RESPONSIVIDADE --- */
+        @media (max-width: 768px) {
+            .media-gallery {
+                grid-template-columns: 1fr; /* 1 coluna em telas menores */
+            }
+        }

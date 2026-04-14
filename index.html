@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Igreja do Nazareno Litoral Sul</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-site: #FFFFFF;
+            --text-main: #000000;
+            --text-body: #333333;
+            --accent-border: #EEEEEE;
+            --shadow: 0 4px 20px rgba(0,0,0,0.05);
+            --primary-color: #0056b3;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--bg-site);
+            color: var(--text-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Top Bar Superior */
+        .top-bar {
+            background-color: #1a1a1a;
+            padding: 8px 8%;
+            text-align: right;
+        }
+        .top-bar a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: opacity 0.3s;
+        }
+        .top-bar a:hover { opacity: 0.8; }
+
+        /* Header Principal */
+        header {
+            background: #FFFFFF;
+            padding: 20px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--accent-border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+
+        .header-left { display: flex; align-items: center; gap: 15px; }
+        .logo-img { width: 70px; height: 70px; object-fit: contain; filter: none; }
+        .logo-text { 
+            font-family: 'Comfortaa', cursive;
+            text-transform: uppercase; 
+            font-size: 1.1rem; 
+            color: var(--text-main); 
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1.8fr 1.2fr;
+            gap: 40px;
+        }
+
+        .feed { display: flex; flex-direction: column; gap: 50px; }
+
+        /* Estilização de Títulos */
+        .section-title {
+            font-family: 'Comfortaa', cursive;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--text-main);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+
+        /* Seção Quem Somos */
+        .intro-section {
+            background: #fafafa;
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid var(--accent-border);
+        }
+        .intro-section h3 { font-family: 'Comfortaa', cursive; margin: 25px 0 10px; color: #444; }
+        .intro-section ul { padding-left: 20px; margin-bottom: 20px; }
+        .intro-section li { margin-bottom: 8px; }
+
+        /* Cards do Feed */
+        .card {
+            background: #FFFFFF;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid var(--accent-border);
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+        .card:hover { transform: translateY(-5px); }
+
+        .photo-area { width: 100%; height: 450px; background: #FAFAFA; position: relative; }
+        .photo-area img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .mosaic-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; height: 100%; }
+
+        .card-body { padding: 30px; }
+
+        /* Sidebar Vídeos */
+        .sidebar { display: flex; flex-direction: column; gap: 30px; }
+        .video-card {
+            background: #FFFFFF;
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid var(--accent-border);
+            box-shadow: var(--shadow);
+        }
+
+        .sidebar-title {
+            text-align: center;
+            font-family: 'Comfortaa', cursive;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            color: #666;
+        }
+
+        .video-item { margin-bottom: 35px; }
+        .video-title {
+            font-family: 'Comfortaa', cursive;
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-top: 15px;
+            text-align: center;
+            color: var(--text-main);
+        }
+        .video-wrapper {
+            width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #000;
+            aspect-ratio: 9/16; 
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        video { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Footer e Localização */
+        footer {
+            background: #FFFFFF;
+            padding: 80px 20px;
+            border-top: 1px solid var(--accent-border);
+        }
+        .footer-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 50px;
+            align-items: start;
+        }
+        .location-details p { margin-bottom: 15px; }
+        .location-details i { color: var(--primary-color); margin-right: 8px; }
+
+        .map-box { height: 400px; border-radius: 20px; overflow: hidden; border: 1px solid var(--accent-border); box-shadow: var(--shadow); }
+
+        @media (max-width: 900px) {
+            .container { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            header { flex-direction: column; gap: 15px; text-align: center; }
+            .photo-area { height: 300px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <a href="https://nazarenobrasil.com.br/historia" target="_blank">
+        <i class="fas fa-external-link-alt"></i> Mais sobre os Nazarenos
+    </a>
+</div>
+
+<header>
+    <div class="header-left">
+        <img src="logo.png" alt="Logo Litoral Sul" class="logo-img">
+        <div class="logo-text">Igreja do Nazareno Litoral Sul</div>
+    </div>
+</header>
+
+<div class="container">
+    <main class="feed">
+        
+        <section class="intro-section">
+            <h2 class="section-title">Quem Somos?</h2>
+            <p>Somos uma igreja de tradição cristã, santidade bíblica e caráter missionário. Acreditamos que a fé em Jesus Cristo é o caminho para uma vida plena e que o Espírito Santo nos capacita a viver de forma íntegra, amando a Deus sobre todas as coisas e ao próximo como a nós mesmos.</p>
+            
+            <h3>Nossa Missão</h3>
+            <p>Fazer discípulos semelhantes a Cristo nas nações. No Litoral Sul, buscamos cumprir esse chamado através de:</p>
+            <ul>
+                <li><strong>Adoração Relevante:</strong> Cultos que conectam o coração ao Criador.</li>
+                <li><strong>Comunhão Genuína:</strong> Grupos de vida que fortalecem a caminhada.</li>
+                <li><strong>Serviço à Comunidade:</strong> Projetos sociais que levam dignidade.</li>
+            </ul>
+        </section>
+
+        <div class="card">
+            <div class="photo-area">
+                <div class="mosaic-grid">
+                    <img src="acao1.jpg" alt="Ação 1">
+                    <img src="acao2.jpg" alt="Ação 2">
+                </div>
+            </div>
+            <div class="card-body">
+                <h2 class="section-title">Nossa Ação Social</h2>
+                <p>Levando amor, mantimentos e esperança para as famílias da região do Muçumagro.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="photo-area">
+                <img src="multidao.jpg" alt="Celebrações">
+            </div>
+            <div class="card-body">
+                <h2 class="section-title">Nossas Celebrações</h2>
+                <p>Momentos de fé, louvor e união com toda a família Nazarena.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="photo-area">
+                <img src="equipe.jpg" alt="Equipe">
+            </div>
+            <div class="card-body">
+                <h2 class="section-title">Nossa Equipe</h2>
+                <p>Servos dedicados ao Reino e ao cuidado de cada pessoa que chega à nossa igreja.</p>
+            </div>
+        </div>
+    </main>
+
+    <aside class="sidebar">
+        <div class="video-card">
+            <h3 class="sidebar-title">Vídeos</h3>
+            
+            <div class="video-item">
+                <div class="video-wrapper">
+                    <video controls><source src="culto.mp4" type="video/mp4"></video>
+                </div>
+                <div class="video-title">Última Celebração</div>
+            </div>
+
+            <div class="video-item">
+                <div class="video-wrapper">
+                    <video controls><source src="Natal.mp4" type="video/mp4"></video>
+                </div>
+                <div class="video-title">Natal Solidário</div>
+            </div>
+
+            <div class="video-item">
+                <div class="video-wrapper">
+                    <video controls><source src="Natal2.mp4" type="video/mp4"></video>
+                </div>
+                <div class="video-title">Especial de Natal</div>
+            </div>
+        </div>
+    </aside>
+</div>
+
+<footer id="mapa">
+    <div class="footer-grid">
+        <div class="info-panel">
+            <h2 class="section-title">Onde Estamos</h2>
+            <div class="location-details">
+                <p><strong><i class="fas fa-map-marker-alt"></i> Endereço:</strong><br>
+                R. Santa Gertrudes, Muçumagro<br>
+                João Pessoa - PB, 58066-105</p>
+                
+                <p><strong><i class="fas fa-clock"></i> Cultos:</strong><br>
+                Domingos às 18:00h</p>
+            </div>
+            
+            <a href="https://www.instagram.com/nazarenolitsul/" target="_blank" style="color: #E1306C; text-decoration: none; font-weight: bold; display: flex; align-items: center; gap: 10px; margin-top: 25px;">
+                <i class="fab fa-instagram"></i> @nazarenolitsul
+            </a>
+        </div>
+        <div class="map-box">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3958.046331454558!2d-34.8584851!3d-7.2355444!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x7ace99244499ace7%3A0xc3f946780c8f9643!2sR.%20Santa%20Gertrudes%20-%20Mu%C3%A7umagro%2C%20Jo%C3%A3o%20Pessoa%20-%20PB!5e0!3m2!1spt-BR!2sbr!4v1713136000000!5m2!1spt-BR!2sbr" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
